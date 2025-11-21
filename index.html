@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cakeology — Sharaniya | Custom Cakes Chennai</title>
+  <meta name="description" content="Cakeology — Sharaniya, FSSAI certified home baker in Chromepet, Chennai. Visual portfolio of themed cakes." />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Cakeology home">
+        <!-- If you prefer a different logo file, replace the src path below -->
+        <img src="./assest/29f238cc-307a-44e5-8673-b35b9aa3c699.jpg" alt="Cakeology logo" class="glow-logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn primary" href="#catalogue">Explore</a>
+        <button class="hamburger" aria-hidden="true">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (full background image) -->
+  <section class="hero" id="home" aria-label="Homepage">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <h1>Cakeology</h1>
+        <p class="lead"><strong> Treat Your Magical Moments with Our Home-Baked Delights</strong></p>
+
+            <ul class="quick-stats" aria-hidden="true" >
+            <p>Freshly Baked, Perfectly Celebrated</p>
+          <!-- <li><strong>2000+</strong><span>Orders</span></li>
+          <li><strong>4.9★</strong><span>Rating</span></li>
+          <li><strong>FSSAI</strong><span>Certified</span></li> -->
+           </ul>
+
+        <div class="hero-ctas">
+          <!-- <button class="btn primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore Catalogue</button>
+          <a class="btn outline" href="#connect">Get a Quote</a> -->
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-decor"
+             style="background-image:url('assest/home.jpg'); background-size:cover; background-position:center;"></div>
+
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section container">
+    <div class="about-grid">
+      <div class="about-left">
+        <h2>About me</h2>
+        <p>Hi, I’m Sharaniya, a passionate home baker dedicated to turning sweet moments into lasting memories. With love and care, I create custom cakes, tiered cakes, themed cakes, and more, along with delightful treats like brownies, cupcakes, and muffins. Every creation is crafted to bring a touch of magic to your celebrations.</p>
+        <ul class="highlights">
+          <li>FSSAI certified • Home-baked quality</li>
+          <li>4.9★ average rating • 2000+ orders</li>
+          
+        </ul>
+        <a class="btn primary" href="#catalogue">See themed work</a>
+      </div>
+
+      <div class="about-right">
+        <div class="card">
+          <h4>Quick Facts</h4>
+          <p>I accept custom consultations and local deliveries across Chennai. Tell me your idea and I’ll bring it to life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="catalogue" class="section catalogue container">
+    <h2>Catalogue — Themes</h2>
+    <p class="muted">Tap a category to explore curated sub-themes and sample galleries.</p>
+
+    <div class="big-card-grid">
+      <div class="big-card" onclick="openCategory('kids')" role="button" tabindex="0">
+        <div class="card-visual kids-visual"></div>
+        <div class="card-body">
+          <h3>Kids Cakes</h3>
+          <p class="muted">Playful designs & character toppers</p>
+        </div>
+      </div>
+
+      <div class="big-card" onclick="openCategory('wedding')" role="button" tabindex="0">
+        <div class="card-visual wedding-visual"></div>
+        <div class="card-body">
+          <h3>Wedding / Engagement</h3>
+          <p class="muted">Elegant tiers & floral accents</p>
+        </div>
+      </div>
+
+      <div class="big-card" onclick="openCategory('trending')" role="button" tabindex="0">
+        <div class="card-visual trend-visual"></div>
+        <div class="card-body">
+          <h3>Trending Themes</h3>
+          <p class="muted">Mirror glaze, pastel drip & more</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY MODAL -->
+  <div id="categoryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="categoryTitle">
+    <div class="modal-panel" role="document">
+      <button class="modal-close" onclick="closeCategory()" aria-label="Close">✕</button>
+      <h3 id="categoryTitle"></h3>
+      <p id="categoryDesc" class="muted"></p>
+      <div id="subthemeGrid" class="subtheme-grid" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY MODAL -->
+  <div id="galleryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="modal-panel gallery-panel" role="document">
+      <button class="modal-close" onclick="closeGallery()" aria-label="Close">✕</button>
+      <h3 id="galleryTitle"></h3>
+      <div id="galleryImages" class="gallery-images"></div>
+      <div class="gallery-actions">
+        <button class="btn outline" onclick="prevImg()">‹ Prev</button>
+        <button class="btn outline" onclick="nextImg()">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECT -->
+  <section id="connect" class="section connect container">
+    <h2>Connect & Order</h2>
+    <div class="connect-grid">
+      <div class="form-card card">
+        <form action="https://formsubmit.co/preethiravi1310@gmail.com" method="POST" id="orderForm">
+          <input type="hidden" name="_subject" value="New Cakeology inquiry">
+          <label for="name">Name *</label>
+          <input id="name" name="name" type="text" required placeholder="Your name">
+
+          <label for="mobile">Mobile *</label>
+          <input id="mobile" name="mobile" type="tel" required placeholder="+91 90035 22992">
+
+          <label for="occasion">Occasion</label>
+          <select id="occasion" name="occasion">
+            <option>Birthday</option>
+            <option>Wedding / Engagement</option>
+            <option>Anniversary</option>
+            <option>Corporate</option>
+            <option>Other</option>
+          </select>
+
+          <label for="weight">Weight / Size</label>
+          <input id="weight" name="weight" type="text" placeholder="e.g. 2 kg / 3 tiers">
+
+          <label for="theme">Theme / Details</label>
+          <textarea id="theme" name="theme" placeholder="Tell me the theme, colours, message, date"></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Send Inquiry</button>
+            <button type="button" class="btn outline" onclick="fillSample()">Sample</button>
+          </div>
+
+          <p class="muted small">I will receive your message at <strong>preethiravi1310@gmail.com</strong>.</p>
+        </form>
+      </div>
+
+      <aside class="card contact-info">
+        <h4>Contact</h4>
+        <p><strong>Email:</strong> preethiravi1310@gmail.com</p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/919003522992?text=Hi%20Cakeology%20I%20want%20to%20order%20a%20custom%20cake" target="_blank" rel="noopener">Message on WhatsApp</a></p>
+
+        <h4 style="margin-top:12px">Address</h4>
+        <p>
+          Cakeology – Home Studio<br>
+          No 7/4, Near Lakshmipuram, Neervannan 1st Street,<br>
+          Chromepet, Chennai – 600044
+        </p>
+
+        <div class="socials">
+          <a href="https://www.instagram.com/cake.o.logy_chennai" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <strong>Cakeology</strong> • Crafted by me, Sharaniya</div>
+      <div class="small muted">Pastel visuals • Wordmark in black</div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp float -->
+  <a class="whatsapp-float" href="https://wa.me/919003522992?text=Hi%20I%20want%20to%20order%20a%20custom%20cake" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.373 0 .02 5.353.02 12a11.8 11.8 0 0 0 1.9 6.14L0 24l5.98-1.96A11.9 11.9 0 0 0 12 24c6.627 0 12-5.373 12-12 0-3.2-1.25-6.16-3.48-8.52zM12 21.6c-2.05 0-4-.58-5.68-1.58l-.4-.24L4 20l1.93-1.06-.25-.42A8.44 8.44 0 0 1 3.6 12C3.6 6.22 7.82 2 13.6 2S23.6 6.22 23.6 12 19.38 22 13.6 22c-.07 0-.14 0-.2-.01z"/></svg>
+  </a>
+
+<script>
+/* ======= placeholder data (replace with Instagram images later) ======= */
+const CATEGORIES = {
+  kids: {
+    title: 'Kids Cakes',
+    desc: 'Playful, character toppers, pastel fondant.',
+    subthemes: [
+      { id: 'jungle', title: 'Jungle Theme', desc: 'Edible animals & greenery', images: ['assest/jungle.jpg'] },
+      { id: 'butterfly', title: 'Butterfly Theme', desc: 'Pastel butterflies & florals', images: ['assest/butterfly.jpg'] },
+      { id: 'white-kids', title: 'White Elegant', desc: 'Soft whites & subtle toppers', images: ['assest/white.webp'] }
+    ]
+  },
+  wedding: {
+    title: 'Wedding / Engagement',
+    desc: 'Elegant multi-tier & floral-centred cakes.',
+    subthemes: [
+      { id: 'rustic', title: 'Rustic Floral', desc: 'Naked tiers & fresh florals', images: ['assest/rustic floral.jpg'] },
+      { id: 'minimal', title: 'Minimal White', desc: 'Clean lines & delicate accents', images: ['assest/wedding.jpg'] },
+      { id: 'pastel-luxe', title: 'Pastel Luxe', desc: 'Gold touches & soft pastels', images: ['assest/pastel.jpg'] }
+    ]
+  },
+  trending: {
+    title: 'Trending Themes',
+    desc: 'Mirror glaze, pastel drip & viral styles.',
+    subthemes: [
+      { id: 'barbie', title: 'Barbie / Pinkcore', desc: 'Vibrant pink & glam', images: ['assest/barbie.webp'] },
+      { id: 'pasteldrip', title: 'Pastel Drip', desc: 'Soft drip & color blends', images: ['assest/pasteldrip.jpg'] },
+      { id: 'digital', title: 'Digital Topper', desc: 'Printed edible toppers', images: ['assest/digit.jpg'] }
+    ]
+  }
+};
+
+const categoryModal = document.getElementById('categoryModal');
+const galleryModal = document.getElementById('galleryModal');
+const subthemeGrid = document.getElementById('subthemeGrid');
+const categoryTitle = document.getElementById('categoryTitle');
+const categoryDesc = document.getElementById('categoryDesc');
+const galleryTitle = document.getElementById('galleryTitle');
+const galleryImages = document.getElementById('galleryImages');
+
+let currentGallery = { images: [], index: 0 };
+
+function openCategory(catKey){
+  const cat = CATEGORIES[catKey];
+  if(!cat) return;
+  categoryTitle.textContent = cat.title;
+  categoryDesc.textContent = cat.desc;
+  subthemeGrid.innerHTML = '';
+  cat.subthemes.forEach(st => {
+    const node = document.createElement('div');
+    node.className = 'subtheme-card';
+    node.innerHTML = `
+      <div class="subtheme-thumb" style="background-image:url('${st.images[0]}')"></div>
+      <div class="subtheme-body">
+        <h4>${st.title}</h4>
+        <p class="muted">${st.desc}</p>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+          <button class="btn primary" onclick='openGallery(${encodeURIComponent(JSON.stringify(st.images))}, "${st.title.replace(/"/g,"'")}")'>View samples</button>
+          <button class="btn outline" onclick="quickEnquire('${st.title.replace(/'/g,"\\'")}')">Enquire</button>
+        </div>
+      </div>
+    `;
+    subthemeGrid.appendChild(node);
+  });
+  categoryModal.classList.remove('hidden');
+  document.body.classList.add('no-scroll');
+}
+
+function closeCategory(){
+  categoryModal.classList.add('hidden');
+  document.body.classList.remove('no-scroll');
+}
+
+function openGallery(imagesEncoded, title){
+  let imgs;
+  try { imgs = (typeof imagesEncoded === 'string') ? JSON.parse(decodeURIComponent(imagesEncoded)) : imagesEncoded; }
+  catch(e){ imgs = imagesEncoded; }
+  currentGallery.images = imgs;
+  currentGallery.index = 0;
+  renderGallery(title || 'Samples');
+  galleryModal.classList.remove('hidden');
+  document.body.classList.add('no-scroll');
+}
+
+function renderGallery(title){
+  galleryTitle.textContent = title;
+  galleryImages.innerHTML = '';
+  currentGallery.images.forEach((src, i) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = title + ' sample ' + (i+1);
+    img.className = (i === currentGallery.index) ? 'active' : '';
+    galleryImages.appendChild(img);
+  });
+}
+
+function closeGallery(){ galleryModal.classList.add('hidden'); document.body.classList.remove('no-scroll'); }
+function prevImg(){ currentGallery.index = (currentGallery.index - 1 + currentGallery.images.length) % currentGallery.images.length; renderGallery(galleryTitle.textContent); }
+function nextImg(){ currentGallery.index = (currentGallery.index + 1) % currentGallery.images.length; renderGallery(galleryTitle.textContent); }
+
+function quickEnquire(theme){
+  closeCategory();
+  document.getElementById('theme').value = theme + ' - I am interested in this theme, please contact me with pricing & availability.';
+  document.getElementById('name').focus();
+  document.getElementById('connect').scrollIntoView({behavior:'smooth'});
+}
+
+function fillSample(){
+  document.getElementById('name').value = 'Anita Sharma';
+  document.getElementById('mobile').value = '+91 90035 22992';
+  document.getElementById('occasion').value = 'Birthday';
+  document.getElementById('weight').value = '2 kg';
+  document.getElementById('theme').value = 'Unicorn theme with pastel pink & gold accents. Message: Happy Birthday';
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(!categoryModal.classList.contains('hidden')) closeCategory();
+    if(!galleryModal.classList.contains('hidden')) closeGallery();
+  }
+});
+</script>
+</body>
+</html>
